@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image to Excel Converter</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://unpkg.com/cropperjs/dist/cropper.min.css" rel="stylesheet"/>
+
+  <script src="https://unpkg.com/cropperjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h1>Image Crop → OCR → Excel</h1>
+
+  <input type="file" id="upload" accept="image/*">
+
+  <div class="image-box">
+    <img id="image">
+  </div>
+
+  <div class="buttons">
+    <button id="cropBtn">Crop Image</button>
+    <button id="extractBtn">Extract Text</button>
+    <button id="excelBtn">Download Excel</button>
+  </div>
+
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <textarea id="output" placeholder="Extracted text will appear here"></textarea>
+
+  <p id="status"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
